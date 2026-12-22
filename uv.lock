@@ -406,15 +406,19 @@ wheels = [
 [[package]]
 name = "fde"
 version = "0.1.0"
-source = { virtual = "." }
-dependencies = [
+source = { editable = "." }
+
+[package.dev-dependencies]
+dev = [
     { name = "black" },
     { name = "isort" },
     { name = "jupyter" },
 ]
 
 [package.metadata]
-requires-dist = [
+
+[package.metadata.requires-dev]
+dev = [
     { name = "black", specifier = ">=26.12.0" },
     { name = "isort", specifier = ">=9.0.2" },
     { name = "jupyter", specifier = ">=1.1.1" },

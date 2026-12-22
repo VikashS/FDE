@@ -1,11 +1,28 @@
 [project]
 name = "fde"
 version = "0.1.0"
-description = "Add your description here"
+description = "Python package for FDE"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = [
+authors = [
+    { name = "Vikash Singh", email = "Vikash.Singh@linuxmail.org" },
+]
+dependencies = []
+
+[project.scripts]
+fde = "fde.start_me:main"
+
+[dependency-groups]
+dev = [
     "black>=26.12.0",
     "isort>=9.0.2",
     "jupyter>=1.1.1",
 ]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["fde*"]
